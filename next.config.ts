@@ -35,6 +35,7 @@ export default withSentryConfig(nextConfig, {
     finalize: isProductionDeploy,
   },
   sourcemaps: {
-    disable: !isProductionDeploy,
+    // `false` also turns off the upload, so previews skip source maps entirely.
+    injectDebugIds: isProductionDeploy,
   },
 });
