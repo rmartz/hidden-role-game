@@ -12,7 +12,7 @@ A guide for new developers getting acquainted with the codebase.
 ## Prerequisites
 
 - Node.js 26+
-- pnpm (`npm install -g pnpm`)
+- pnpm 12+ (`npm install -g pnpm`); pnpm 10 fails here, as it cannot switch itself to the pinned pnpm 12
 - A Firebase project with Realtime Database enabled (or use the in-memory mock for tests)
 
 ## Initial Setup

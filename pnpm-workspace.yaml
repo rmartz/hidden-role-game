@@ -1,0 +1,9 @@
+allowBuilds:
+  "@firebase/util": true
+  "@sentry/cli": true
+  esbuild: true
+  msw: true
+  protobufjs: true
+  sharp: true
+overrides:
+  jose: ^5.10.0

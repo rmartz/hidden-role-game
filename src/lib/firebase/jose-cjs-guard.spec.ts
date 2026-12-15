@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 // "SyntaxError: The string did not match the expected pattern." On Vercel that
 // runtime is Turbopack's external-module loader, which does NOT use Node 26's
 // native require(ESM) support. We pin jose to the last CJS-capable major (5.x)
-// via pnpm.overrides in package.json. (Same failure and fix as
+// via `overrides` in pnpm-workspace.yaml. (Same failure and fix as
 // rmartz/group-picks#408 and rmartz/trip-planner#438.)
 //
 // This test loads the exact failing module in a child Node process with
