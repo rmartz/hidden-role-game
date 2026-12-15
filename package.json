@@ -30,19 +30,6 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@firebase/util",
-      "@sentry/cli",
-      "esbuild",
-      "msw",
-      "protobufjs",
-      "sharp"
-    ],
-    "overrides": {
-      "jose": "^5.10.0"
-    }
-  },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fluentui/react-icons": "^2.0.348",
@@ -104,5 +91,5 @@
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
-  "packageManager": "pnpm@10.33.4+sha512.1c67b3b359b2d408119ba1ed289f34b8fc3c6873412bec6fd264fbdc82489e510fcbecb9ce9d22dae7f3b76269d8441046014bdca53b9979cd7a561ad631b800"
+  "packageManager": "pnpm@12.22.0+sha512.894940a3d9a57dfa6fd373990fb4e41e09c2f2d76d982ed1d75275d39267f988fb4e2d40900cbe9921c68d97c67aa1a1096d276633db248f7b34927ac9ddb7a4"
 }
