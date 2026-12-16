@@ -1,5 +1,5 @@
-import { renderHook, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createWrapper } from "../test-utils";
 
@@ -15,6 +15,8 @@ vi.mock("@/lib/api", () => ({
 import * as api from "@/lib/api";
 
 import { useLobbyErrorHandler } from "../lobby";
+
+afterEach(cleanup);
 
 beforeEach(() => {
   vi.clearAllMocks();

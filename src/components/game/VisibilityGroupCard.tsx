@@ -4,10 +4,8 @@ import { TargetRegular } from "@fluentui/react-icons";
 import type { ReactNode } from "react";
 
 import {
-  LONE_WOLF_WARNING,
-  LONE_WOLF_WARNING_ROLES,
   PLAYER_VISIBILITY_COPY,
-  ROLE_VISIBILITY_OVERRIDES,
+  ROLE_VISIBILITY_OVERRIDES_COPY,
 } from "@/components/game/PlayersRoleList.copy";
 import { RoleLabel } from "@/components/RoleLabel";
 import { Card, CardContent } from "@/components/ui/card";
@@ -38,6 +36,26 @@ export const REASON_CONFIG: Record<
     heading: PLAYER_VISIBILITY_COPY.revealedHeading,
   },
 };
+
+interface VisibilityOverride {
+  awareOfDescription?: string;
+  awareOfHeading?: string;
+  wakePartnerDescription?: string;
+  wakePartnerHeading?: string;
+}
+
+/**
+ * Role-specific overrides for visibility section headings and descriptions,
+ * keyed by role ID (WerewolfRole, SecretVillainRole or AvalonRole).
+ */
+const ROLE_VISIBILITY_OVERRIDES: Partial<Record<string, VisibilityOverride>> =
+  ROLE_VISIBILITY_OVERRIDES_COPY;
+
+/** Roles that see the Lone Wolf warning when a Lone Wolf is in the game. */
+const LONE_WOLF_WARNING_ROLES: ReadonlySet<string> = new Set([
+  WerewolfRole.Werewolf,
+  WerewolfRole.WolfCub,
+]);
 
 export interface VisibilityGroupCardProps {
   reason: VisibilityReason;
@@ -83,7 +101,7 @@ export function VisibilityGroupCard({
         : baseConfig.description;
   const description =
     loneWolfVisible && baseDescription
-      ? baseDescription + LONE_WOLF_WARNING
+      ? baseDescription + PLAYER_VISIBILITY_COPY.loneWolfWarning
       : baseDescription;
 
   return (

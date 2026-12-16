@@ -10,6 +10,8 @@ import storybook from "eslint-plugin-storybook";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
+import { conventionConfigs } from "./eslint-rules/configs.js";
+
 // ⚠️ UNSUPPORTED — see #789. Two-tier max-lines (a soft `warn` nudge below the
 // hard `error` cap) cannot be expressed with one rule natively: a rule takes a
 // single severity, and a duplicate `max-lines` key in one `rules` object
@@ -31,6 +33,65 @@ const restrictedSyntaxWarn = {
   rules: { "no-restricted-syntax": builtinRules.get("no-restricted-syntax") },
 };
 
+// `no-restricted-syntax` selectors for the prose conventions in AGENTS.md.
+// ESLint does not merge this rule's array across config objects (the last
+// matching config wins), so the story-file block below re-includes these
+// alongside its own additions.
+const noRestrictedSyntax = [
+  {
+    selector: "TSImportType",
+    message:
+      'No inline import("…").Type — use a module-level `import type { … } from "…"`.',
+  },
+  {
+    selector: "CallExpression > FunctionExpression.callee",
+    message:
+      "No IIFEs — extract a named helper or compute the value with a plain expression.",
+  },
+  {
+    selector: "CallExpression > ArrowFunctionExpression.callee",
+    message:
+      "No IIFEs — extract a named helper or compute the value with a plain expression.",
+  },
+  {
+    selector: "CallExpression[callee.property.name='then']",
+    message: "Use async/await, not a .then() chain.",
+  },
+  {
+    selector: "CallExpression[callee.name='test'][callee.type='Identifier']",
+    message: "Use it() from Vitest, not test().",
+  },
+  {
+    selector: "MemberExpression[property.name='toBeInTheDocument']",
+    message:
+      "Don't use .toBeInTheDocument() — use .toBeDefined() or check .textContent.",
+  },
+];
+
+// Story-file superset: "the only allowed default export is the required
+// `export default meta`".
+const storyNoRestrictedSyntax = [
+  ...noRestrictedSyntax,
+  {
+    selector: "ExportDefaultDeclaration > :not(Identifier[name='meta'])",
+    message: "A story file's only default export is `export default meta`.",
+  },
+];
+
+// A game mode's logic internals are sealed (see the boundary block below).
+// `no-restricted-imports` likewise does not merge across config objects, so
+// the story block repeats this pattern.
+const modeInternalsPattern = {
+  group: [
+    "@/lib/game/modes/*/utils",
+    "@/lib/game/modes/*/utils/**",
+    "@/lib/game/modes/*/actions",
+    "@/lib/game/modes/*/actions/**",
+  ],
+  message:
+    "Don't import a game mode's utils/ or actions/ internals from outside the mode — use the mode barrel (@/lib/game/modes/<mode>) or its public data modules (types, copy, roles, etc.).",
+};
+
 export default tseslint.config(
   {
     ignores: [
@@ -47,7 +108,7 @@ export default tseslint.config(
   },
   js.configs.recommended,
   {
-    files: ["src/**/*.{ts,tsx}", "*.{ts,tsx}"],
+    files: ["eslint-rules/**/*.ts", "src/**/*.{ts,tsx}", "*.{ts,tsx}"],
     extends: [
       ...tseslint.configs.strictTypeChecked,
       ...tseslint.configs.stylisticTypeChecked,
@@ -87,36 +148,20 @@ export default tseslint.config(
         { fixStyle: "separate-type-imports" },
       ],
       "@typescript-eslint/no-import-type-side-effects": "error",
+      "no-restricted-syntax": ["error", ...noRestrictedSyntax],
+    },
+  },
+  ...conventionConfigs,
+  {
+    // "Use the `.spec.ts` / `.spec.tsx` extension (not `.test.ts`)."
+    files: ["**/*.test.{ts,tsx}"],
+    rules: {
       "no-restricted-syntax": [
         "error",
+        ...noRestrictedSyntax,
         {
-          selector: "TSImportType",
-          message:
-            'No inline import("…").Type — use a module-level `import type { … } from "…"`.',
-        },
-        {
-          selector: "CallExpression > FunctionExpression.callee",
-          message:
-            "No IIFEs — extract a named helper or compute the value with a plain expression.",
-        },
-        {
-          selector: "CallExpression > ArrowFunctionExpression.callee",
-          message:
-            "No IIFEs — extract a named helper or compute the value with a plain expression.",
-        },
-        {
-          selector: "CallExpression[callee.property.name='then']",
-          message: "Use async/await, not a .then() chain.",
-        },
-        {
-          selector:
-            "CallExpression[callee.name='test'][callee.type='Identifier']",
-          message: "Use it() from Vitest, not test().",
-        },
-        {
-          selector: "MemberExpression[property.name='toBeInTheDocument']",
-          message:
-            "Don't use .toBeInTheDocument() — use .toBeDefined() or check .textContent.",
+          selector: "Program",
+          message: "Name test files `*.spec.ts(x)`, not `*.test.ts(x)`.",
         },
       ],
     },
@@ -226,20 +271,45 @@ export default tseslint.config(
       "no-restricted-imports": [
         "error",
         {
+          patterns: [modeInternalsPattern],
+        },
+      ],
+    },
+  },
+  // Stories render from mock fixtures alone: no Firebase, data services, hooks,
+  // stores or runtime providers (type imports are fine). Their only default
+  // export is `meta`.
+  {
+    files: ["src/**/*.stories.tsx"],
+    rules: {
+      "no-restricted-exports": "off",
+      "no-restricted-imports": [
+        "error",
+        {
           patterns: [
+            modeInternalsPattern,
             {
-              group: [
-                "@/lib/game/modes/*/utils",
-                "@/lib/game/modes/*/utils/**",
-                "@/lib/game/modes/*/actions",
-                "@/lib/game/modes/*/actions/**",
-              ],
+              regex:
+                "^(firebase|firebase-admin|@tanstack/react-query|react-redux|next/navigation)(/.*)?$|^@/(hooks|lib/firebase|services|store)(/.*)?$",
+              allowTypeImports: true,
               message:
-                "Don't import a game mode's utils/ or actions/ internals from outside the mode — use the mode barrel (@/lib/game/modes/<mode>) or its public data modules (types, copy, roles, etc.).",
+                "Stories use mock fixtures only: no Firebase, data services, hooks, stores or router.",
             },
           ],
         },
       ],
+      "no-restricted-syntax": ["error", ...storyNoRestrictedSyntax],
+    },
+  },
+  {
+    // TODO(tech debt): these stories wrap their component in a Redux store.
+    // Split each into a presentational `…View` and drop this exception.
+    files: [
+      "src/components/lobby/ExpandedRoleList.stories.tsx",
+      "src/components/lobby/RoleListEntry.stories.tsx",
+    ],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [modeInternalsPattern] }],
     },
   },
   {
