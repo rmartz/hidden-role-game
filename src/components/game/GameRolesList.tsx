@@ -4,7 +4,7 @@ import { Item, ItemContent, ItemGroup, ItemTitle } from "@/components/ui/item";
 import type { GameMode } from "@/lib/types";
 import type { RoleInPlay } from "@/server/types";
 
-interface Props {
+interface GameRolesListProps {
   roles: RoleInPlay[];
   gameMode?: GameMode;
   selectedRoleId?: string;
@@ -16,7 +16,7 @@ export function GameRolesList({
   gameMode,
   selectedRoleId,
   onSelectedIdChange,
-}: Props) {
+}: GameRolesListProps) {
   if (roles.length === 0) return null;
 
   function countPrefix(r: RoleInPlay): string {

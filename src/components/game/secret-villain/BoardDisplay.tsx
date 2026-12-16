@@ -30,17 +30,17 @@ interface TrackSlotsProps {
 }
 
 const SLOT_CLASSES = {
-  good: {
-    filled: "bg-green-500 border-green-600",
-    filledFinal: "bg-green-300 border-green-400",
-    empty: "border-green-400",
-    emptyFinal: "border-green-300 border-dashed",
-  },
   bad: {
-    filled: "bg-red-500 border-red-600",
-    filledFinal: "bg-red-300 border-red-400",
     empty: "border-red-400",
     emptyFinal: "border-red-300 border-dashed",
+    filled: "bg-red-500 border-red-600",
+    filledFinal: "bg-red-300 border-red-400",
+  },
+  good: {
+    empty: "border-green-400",
+    emptyFinal: "border-green-300 border-dashed",
+    filled: "bg-green-500 border-green-600",
+    filledFinal: "bg-green-300 border-green-400",
   },
 } as const;
 

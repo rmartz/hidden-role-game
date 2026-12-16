@@ -1,9 +1,9 @@
 export const ROLE_CONFIG_COPY = {
-  title: "Configure Roles",
-  showAllRoles: "Show all roles",
-  hideExtraRoles: "Show fewer roles",
-  searchPlaceholder: "Search roles…",
-  noSearchResults: "No roles match your search.",
-  uncategorizedLabel: "Other",
   bucketLabel: (index: number) => `Bucket ${String(index + 1)}`,
+  hideExtraRoles: "Show fewer roles",
+  noSearchResults: "No roles match your search.",
+  searchPlaceholder: "Search roles…",
+  showAllRoles: "Show all roles",
+  title: "Configure Roles",
+  uncategorizedLabel: "Other",
 } as const;

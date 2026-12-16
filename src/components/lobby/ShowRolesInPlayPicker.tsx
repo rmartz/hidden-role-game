@@ -10,12 +10,17 @@ import {
 } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import type { ShowRolesInPlay } from "@/lib/types";
+import { ShowRolesInPlay } from "@/lib/types";
 
-import {
-  SHOW_ROLES_IN_PLAY_PICKER_COPY,
-  SHOW_ROLES_OPTIONS,
-} from "./ShowRolesInPlayPicker.copy";
+import { SHOW_ROLES_IN_PLAY_PICKER_COPY } from "./ShowRolesInPlayPicker.copy";
+
+/** Display order of the options, least to most revealing. */
+const SHOW_ROLES_IN_PLAY_ORDER = [
+  ShowRolesInPlay.None,
+  ShowRolesInPlay.ConfiguredOnly,
+  ShowRolesInPlay.AssignedRolesOnly,
+  ShowRolesInPlay.RoleAndCount,
+] as const;
 
 interface ShowRolesInPlayPickerProps {
   value: ShowRolesInPlay;
@@ -39,16 +44,23 @@ export function ShowRolesInPlayPicker({
         }}
       >
         <FieldGroup className="gap-1.5">
-          {SHOW_ROLES_OPTIONS.map((opt) => (
-            <FieldLabel key={opt.value} htmlFor={opt.value}>
+          {SHOW_ROLES_IN_PLAY_ORDER.map((option) => (
+            <FieldLabel key={option} htmlFor={option}>
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>{opt.title}</FieldTitle>
-                  {opt.value === value && (
-                    <FieldDescription>{opt.description}</FieldDescription>
+                  <FieldTitle>
+                    {SHOW_ROLES_IN_PLAY_PICKER_COPY.options[option].title}
+                  </FieldTitle>
+                  {option === value && (
+                    <FieldDescription>
+                      {
+                        SHOW_ROLES_IN_PLAY_PICKER_COPY.options[option]
+                          .description
+                      }
+                    </FieldDescription>
                   )}
                 </FieldContent>
-                <RadioGroupItem value={opt.value} id={opt.value} />
+                <RadioGroupItem value={option} id={option} />
               </Field>
             </FieldLabel>
           ))}

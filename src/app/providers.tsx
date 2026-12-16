@@ -7,7 +7,11 @@ import { Provider as ReduxProvider } from "react-redux";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { store } from "@/store";
 
-export default function Providers({ children }: { children: React.ReactNode }) {
+interface ProvidersProps {
+  children: React.ReactNode;
+}
+
+export function Providers({ children }: ProvidersProps) {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <ReduxProvider store={store}>

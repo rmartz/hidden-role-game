@@ -223,17 +223,17 @@ export function withMercenaryCoWin(
 
 export const WerewolfWinner = {
   Arsonist: "Arsonist",
-  Werewolves: "Werewolves",
-  Village: "Village",
   Chupacabra: "Chupacabra",
   Dracula: "Dracula",
   Draw: "Draw",
+  Executioner: "Executioner",
   Illuminati: "Illuminati",
   LoneWolf: "LoneWolf",
   Mercenary: "Mercenary",
-  Tanner: "Tanner",
   Spoiler: "Spoiler",
-  Executioner: "Executioner",
+  Tanner: "Tanner",
+  Village: "Village",
+  Werewolves: "Werewolves",
   Zombie: "Zombie",
 } as const;
 export type WerewolfWinner =

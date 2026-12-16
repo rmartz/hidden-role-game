@@ -1,4 +1,4 @@
 export const ROLE_CONFIG_ENTRY_COPY = {
-  minLabel: "Min:",
   maxLabel: "Max:",
+  minLabel: "Min:",
 } as const;

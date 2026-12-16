@@ -1,5 +1,5 @@
 export const GAME_PAGE_COPY = {
-  title: "Hidden Role Game",
-  loading: "Loading\u2026",
   errorPrefix: "Error: ",
+  loading: "Loading\u2026",
+  title: "Hidden Role Game",
 } as const;
