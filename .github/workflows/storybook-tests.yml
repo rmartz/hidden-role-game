@@ -33,6 +33,6 @@ permissions:
 
 jobs:
   storybook-tests:
-    uses: rmartz/storybook-ci/.github/workflows/storybook-tests.yml@79ff7e72084243ecf5962ddec52d098215a3d08c # v3.0.2
+    uses: rmartz/storybook-ci/.github/workflows/storybook-tests.yml@d7a938e20e64303c8c743972cf919396ef8d363b # v3.2.0
     with:
       node-version: 26.x
