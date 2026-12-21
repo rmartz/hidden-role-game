@@ -307,9 +307,7 @@ describe("StartNight — Wolf Cub bonus phase lifecycle", () => {
     const ts = (game.status as { turnState: WerewolfTurnState }).turnState;
     const phase = ts.phase as WerewolfNighttimePhase;
     expect(
-      phase.nightPhaseOrder.filter((k) =>
-        k.startsWith(WerewolfRole.Werewolf as string),
-      ),
+      phase.nightPhaseOrder.filter((k) => k.startsWith(WerewolfRole.Werewolf)),
     ).toHaveLength(2);
     expect(phase.nightPhaseOrder).toContain(WOLF_CUB_BONUS_PHASE_KEY);
   });
@@ -326,9 +324,7 @@ describe("StartNight — Wolf Cub bonus phase lifecycle", () => {
     const ts = (game.status as { turnState: WerewolfTurnState }).turnState;
     const phase = ts.phase as WerewolfNighttimePhase;
     expect(
-      phase.nightPhaseOrder.filter((k) =>
-        k.startsWith(WerewolfRole.Werewolf as string),
-      ),
+      phase.nightPhaseOrder.filter((k) => k.startsWith(WerewolfRole.Werewolf)),
     ).toHaveLength(1);
     expect(phase.nightPhaseOrder).not.toContain(WOLF_CUB_BONUS_PHASE_KEY);
   });
