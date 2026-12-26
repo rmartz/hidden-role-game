@@ -44,7 +44,7 @@ jobs:
         with:
           client-id: ${{ secrets.MERGE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.MERGE_BOT_PRIVATE_KEY }}
-      - uses: rmartz/bot-automerge-action@c53aef6552163fc031190ef04263632c881eabe2 # v3.0.1
+      - uses: rmartz/bot-automerge-action@aa3b78bef4caf041af0dcb3418b703f647317332 # v3.0.3
         with:
           pr: ${{ github.event.pull_request.number }}
           token: ${{ steps.app-token.outputs.token }}
