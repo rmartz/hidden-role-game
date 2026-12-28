@@ -28,5 +28,5 @@ jobs:
     # shared gate deploys drafts and reads only the title's type, so the `[WIP]`
     # hold is kept here.
     if: ${{ !contains(github.event.pull_request.title, '[WIP]') }}
-    uses: rmartz/vercel-preview-ci/.github/workflows/vercel-preview.yml@a7057272d047547dadedb14761ca383b9cdd9e49 # v3.0.4
+    uses: rmartz/vercel-preview-ci/.github/workflows/vercel-preview.yml@d76dabafb7490b615b5caaa85c4cdaafb97f5a56 # v3.0.5
     secrets: inherit
